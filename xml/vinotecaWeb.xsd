@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://reid/xml/schemas/vinotecaWeb"
+           xmlns="http://reid/xml/schemas/vinotecaWeb"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified">
+
+  <!-- ===== Simple types ===== -->
+  <xs:simpleType name="idString">
+    <xs:restriction base="xs:ID">
+      <xs:pattern value="[A-Za-z_][A-Za-z0-9_-]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="idRefString">
+    <xs:restriction base="xs:IDREF">
+      <xs:pattern value="[A-Za-z_][A-Za-z0-9_-]*"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="countryCode">
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[A-Z]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="percentType">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="100"/>
+      <xs:totalDigits value="5"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="priceEUR">
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:totalDigits value="8"/>
+      <xs:fractionDigits value="2"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="volumeMl">
+    <xs:restriction base="xs:integer">
+      <xs:enumeration value="375"/>
+      <xs:enumeration value="500"/>
+      <xs:enumeration value="750"/>
+      <xs:enumeration value="1500"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="yearType">
+    <xs:restriction base="xs:gYear">
+      <xs:minInclusive value="1900"/>
+      <xs:maxInclusive value="2100"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <!-- ===== Complex types ===== -->
+  <xs:complexType name="grapeType">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="idString" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="regionType">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="country" type="countryCode"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="idString" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="wineryType">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="country" type="countryCode"/>
+      <xs:element name="website" type="xs:anyURI" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="idString" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="wineType">
+    <xs:sequence>
+      <xs:element name="name" type="xs:string"/>
+      <xs:element name="year" type="yearType"/>
+      <xs:element name="wineryId" type="idRefString"/>
+      <xs:element name="regionId" type="idRefString" minOccurs="0"/>
+      <xs:element name="grapeIds">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="grapeId" type="idRefString" minOccurs="1" maxOccurs="unbounded"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="alcoholPercent" type="percentType"/>
+      <xs:element name="isSparkling" type="xs:boolean" minOccurs="0" default="false"/>
+      <xs:element name="volumeMl" type="volumeMl" default="750"/>
+      <xs:element name="priceEUR" type="priceEUR"/>
+      <xs:element name="stockUnits" type="xs:nonNegativeInteger" minOccurs="0"/>
+      <xs:element name="notes" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="idString" use="required"/>
+  </xs:complexType>
+
+  <!-- ===== Root ===== -->
+  <xs:element name="vinoteca">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="grapes">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="grape" type="grapeType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="regions">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="region" type="regionType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="wineries">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="winery" type="wineryType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+
+        <xs:element name="wines">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="wine" type="wineType" minOccurs="0" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+
+    <!-- ===== Identity constraints ===== -->
+    <xs:key name="grapeKey">
+      <xs:selector xpath="grapes/grape"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="regionKey">
+      <xs:selector xpath="regions/region"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="wineryKey">
+      <xs:selector xpath="wineries/winery"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+
+    <xs:key name="wineKey">
+      <xs:selector xpath="wines/wine"/>
+      <xs:field xpath="@id"/>
+    </xs:key>
+
+    <xs:keyref name="wineWineryRef" refer="wineryKey">
+      <xs:selector xpath="wines/wine"/>
+      <xs:field xpath="wineryId"/>
+    </xs:keyref>
+
+    <!-- FIX: selector para opcional 'regionId' → seleccionamos solo los elementos regionId -->
+    <xs:keyref name="wineRegionRef" refer="regionKey">
+      <xs:selector xpath="wines/wine/regionId"/>
+      <xs:field xpath="."/>
+    </xs:keyref>
+
+    <xs:keyref name="wineGrapeRef" refer="grapeKey">
+      <xs:selector xpath="wines/wine/grapeIds/grapeId"/>
+      <xs:field xpath="."/>
+    </xs:keyref>
+
+    <xs:unique name="uniqueGrapePerWine">
+      <xs:selector xpath="wines/wine/grapeIds"/>
+      <xs:field xpath="grapeId"/>
+    </xs:unique>
+  </xs:element>
+</xs:schema>

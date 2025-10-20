@@ -1,0 +1,46 @@
+{
+  "grapes": [
+    { "id": "tempranillo", "name": "Tempranillo" },
+    { "id": "garnacha", "name": "Garnacha" }
+  ],
+  "regions": [
+    { "id": "ribera_duero", "name": "Ribera del Duero", "country": "ES" }
+  ],
+  "wineries": [
+    {
+      "id": "bodega_arce",
+      "name": "Bodegas Arce",
+      "country": "ES",
+      "website": "https://example.com/bodega-arce"
+    }
+  ],
+  "wines": [
+    {
+      "id": "arce_crianza_2020",
+      "name": "Arce Crianza",
+      "year": 2020,
+      "wineryId": "bodega_arce",
+      "regionId": "ribera_duero",
+      "grapeIds": ["tempranillo"],
+      "alcoholPercent": 14.0,
+      "isSparkling": false,
+      "volumeMl": 750,
+      "priceEUR": 12.9,
+      "stockUnits": 150,
+      "notes": "Fruta roja y toque de roble."
+    },
+    {
+      "id": "arce_cuvee_2021",
+      "name": "Arce Cuvée",
+      "year": 2021,
+      "wineryId": "bodega_arce",
+      "regionId": "ribera_duero",
+      "grapeIds": ["tempranillo", "garnacha"],
+      "alcoholPercent": 13.5,
+      "isSparkling": false,
+      "volumeMl": 750,
+      "priceEUR": 9.95,
+      "stockUnits": 80
+    }
+  ]
+}

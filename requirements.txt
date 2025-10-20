@@ -1,0 +1,2 @@
+lxml
+jsonschema>=4.0.0

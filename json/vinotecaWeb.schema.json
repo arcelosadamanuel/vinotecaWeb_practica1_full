@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "http://reid/json/schemas/vinotecaWeb",
+  "title": "Vinoteca Web",
+  "type": "object",
+  "$defs": {
+    "idString": { "type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_\\-]*$" },
+    "countryCode": { "type": "string", "pattern": "^[A-Z]{2}$" },
+    "grape": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/idString" },
+        "name": { "type": "string", "minLength": 1 }
+      },
+      "required": ["id", "name"],
+      "additionalProperties": false
+    },
+    "region": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/idString" },
+        "name": { "type": "string", "minLength": 1 },
+        "country": { "$ref": "#/$defs/countryCode" }
+      },
+      "required": ["id", "name", "country"],
+      "additionalProperties": false
+    },
+    "winery": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/idString" },
+        "name": { "type": "string", "minLength": 1 },
+        "country": { "$ref": "#/$defs/countryCode" },
+        "website": { "type": "string", "format": "uri" }
+      },
+      "required": ["id", "name", "country"],
+      "additionalProperties": false
+    },
+    "wine": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "#/$defs/idString" },
+        "name": { "type": "string", "minLength": 1 },
+        "year": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+        "wineryId": { "$ref": "#/$defs/idString" },
+        "regionId": { "$ref": "#/$defs/idString" },
+        "grapeIds": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/idString" },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "alcoholPercent": { "type": "number", "minimum": 0, "maximum": 100 },
+        "isSparkling": { "type": "boolean", "default": false },
+        "volumeMl": { "type": "integer", "enum": [375, 500, 750, 1500], "default": 750 },
+        "priceEUR": { "type": "number", "minimum": 0 },
+        "stockUnits": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "name", "year", "wineryId", "grapeIds", "alcoholPercent", "volumeMl", "priceEUR"],
+      "additionalProperties": false
+    }
+  },
+  "properties": {
+    "grapes": { "type": "array", "items": { "$ref": "#/$defs/grape" } },
+    "regions": { "type": "array", "items": { "$ref": "#/$defs/region" } },
+    "wineries": { "type": "array", "items": { "$ref": "#/$defs/winery" } },
+    "wines": { "type": "array", "items": { "$ref": "#/$defs/wine" } }
+  },
+  "required": ["grapes", "wineries", "wines"],
+  "additionalProperties": false
+}

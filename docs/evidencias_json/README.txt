@@ -1,0 +1,1 @@
+Ejecuta 'py tools\make_evidence.bat' para generar evidencias JSON.

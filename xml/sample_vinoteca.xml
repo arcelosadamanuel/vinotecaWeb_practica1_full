@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vinoteca xmlns="http://reid/xml/schemas/vinotecaWeb"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://reid/xml/schemas/vinotecaWeb vinotecaWeb.xsd">
+
+  <grapes>
+    <grape id="tempranillo">
+      <name>Tempranillo</name>
+    </grape>
+    <grape id="garnacha">
+      <name>Garnacha</name>
+    </grape>
+  </grapes>
+
+  <regions>
+    <region id="ribera_duero">
+      <name>Ribera del Duero</name>
+      <country>ES</country>
+    </region>
+  </regions>
+
+  <wineries>
+    <winery id="bodega_arce">
+      <name>Bodegas Arce</name>
+      <country>ES</country>
+      <website>https://example.com/bodega-arce</website>
+    </winery>
+  </wineries>
+
+  <wines>
+    <wine id="arce_crianza_2020">
+      <name>Arce Crianza</name>
+      <year>2020</year>
+      <wineryId>bodega_arce</wineryId>
+      <regionId>ribera_duero</regionId>
+      <grapeIds>
+        <grapeId>tempranillo</grapeId>
+      </grapeIds>
+      <alcoholPercent>14.0</alcoholPercent>
+      <isSparkling>false</isSparkling>
+      <volumeMl>750</volumeMl>
+      <priceEUR>12.90</priceEUR>
+      <stockUnits>150</stockUnits>
+      <notes>Fruta roja y toque de roble.</notes>
+    </wine>
+
+    <wine id="arce_cuvee_2021">
+      <name>Arce Cuvée</name>
+      <year>2021</year>
+      <wineryId>bodega_arce</wineryId>
+      <regionId>ribera_duero</regionId>
+      <grapeIds>
+        <grapeId>tempranillo</grapeId>
+        <grapeId>garnacha</grapeId>
+      </grapeIds>
+      <alcoholPercent>13.5</alcoholPercent>
+      <volumeMl>750</volumeMl>
+      <priceEUR>9.95</priceEUR>
+      <stockUnits>80</stockUnits>
+    </wine>
+  </wines>
+
+</vinoteca>

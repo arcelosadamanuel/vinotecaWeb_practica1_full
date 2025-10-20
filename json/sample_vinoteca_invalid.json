@@ -1,0 +1,30 @@
+{
+  "grapes": [
+    {
+      "id": "tempranillo",
+      "name": "Tempranillo"
+    }
+  ],
+  "wineries": [
+    {
+      "id": "bodega_arce",
+      "name": "Bodegas Arce",
+      "country": "ES"
+    }
+  ],
+  "wines": [
+    {
+      "id": "bad_wine",
+      "name": "Bad Wine",
+      "year": 2020,
+      "wineryId": "bodega_arce",
+      "grapeIds": [
+        "tempranillo",
+        "tempranillo"
+      ],
+      "alcoholPercent": 10.0,
+      "volumeMl": 750,
+      "priceEUR": 5.0
+    }
+  ]
+}
